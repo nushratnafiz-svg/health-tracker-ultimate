@@ -167,3 +167,34 @@
   }
   .ring-glow { box-shadow: 0 0 0 1px color-mix(in oklab, var(--neon-blue) 60%, transparent), 0 0 40px -8px color-mix(in oklab, var(--neon-green) 60%, transparent); }
 }
+
+@utility square-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: 0.75rem;
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+  &:active { transform: scale(0.97); }
+}
+
+@utility square-mode {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: 1.25rem;
+  padding: 1rem;
+  background: color-mix(in oklab, var(--card) 55%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in oklab, white 8%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 12px 40px -16px color-mix(in oklab, var(--neon-blue) 50%, transparent); }
+}
