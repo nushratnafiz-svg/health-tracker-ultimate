@@ -16,7 +16,9 @@ import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedStudyRouteImport } from './routes/_authenticated/study'
 import { Route as AuthenticatedSleepRouteImport } from './routes/_authenticated/sleep'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedSensorsRouteImport } from './routes/_authenticated/sensors'
 import { Route as AuthenticatedNutritionRouteImport } from './routes/_authenticated/nutrition'
+import { Route as AuthenticatedModesRouteImport } from './routes/_authenticated/modes'
 import { Route as AuthenticatedMindRouteImport } from './routes/_authenticated/mind'
 import { Route as AuthenticatedIslamicRouteImport } from './routes/_authenticated/islamic'
 import { Route as AuthenticatedInsightsRouteImport } from './routes/_authenticated/insights'
@@ -60,9 +62,19 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSensorsRoute = AuthenticatedSensorsRouteImport.update({
+  id: '/sensors',
+  path: '/sensors',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedNutritionRoute = AuthenticatedNutritionRouteImport.update({
   id: '/nutrition',
   path: '/nutrition',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedModesRoute = AuthenticatedModesRouteImport.update({
+  id: '/modes',
+  path: '/modes',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedMindRoute = AuthenticatedMindRouteImport.update({
@@ -117,7 +129,9 @@ export interface FileRoutesByFullPath {
   '/insights': typeof AuthenticatedInsightsRoute
   '/islamic': typeof AuthenticatedIslamicRoute
   '/mind': typeof AuthenticatedMindRoute
+  '/modes': typeof AuthenticatedModesRoute
   '/nutrition': typeof AuthenticatedNutritionRoute
+  '/sensors': typeof AuthenticatedSensorsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/sleep': typeof AuthenticatedSleepRoute
   '/study': typeof AuthenticatedStudyRoute
@@ -134,7 +148,9 @@ export interface FileRoutesByTo {
   '/insights': typeof AuthenticatedInsightsRoute
   '/islamic': typeof AuthenticatedIslamicRoute
   '/mind': typeof AuthenticatedMindRoute
+  '/modes': typeof AuthenticatedModesRoute
   '/nutrition': typeof AuthenticatedNutritionRoute
+  '/sensors': typeof AuthenticatedSensorsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/sleep': typeof AuthenticatedSleepRoute
   '/study': typeof AuthenticatedStudyRoute
@@ -153,7 +169,9 @@ export interface FileRoutesById {
   '/_authenticated/insights': typeof AuthenticatedInsightsRoute
   '/_authenticated/islamic': typeof AuthenticatedIslamicRoute
   '/_authenticated/mind': typeof AuthenticatedMindRoute
+  '/_authenticated/modes': typeof AuthenticatedModesRoute
   '/_authenticated/nutrition': typeof AuthenticatedNutritionRoute
+  '/_authenticated/sensors': typeof AuthenticatedSensorsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/sleep': typeof AuthenticatedSleepRoute
   '/_authenticated/study': typeof AuthenticatedStudyRoute
@@ -172,7 +190,9 @@ export interface FileRouteTypes {
     | '/insights'
     | '/islamic'
     | '/mind'
+    | '/modes'
     | '/nutrition'
+    | '/sensors'
     | '/settings'
     | '/sleep'
     | '/study'
@@ -189,7 +209,9 @@ export interface FileRouteTypes {
     | '/insights'
     | '/islamic'
     | '/mind'
+    | '/modes'
     | '/nutrition'
+    | '/sensors'
     | '/settings'
     | '/sleep'
     | '/study'
@@ -207,7 +229,9 @@ export interface FileRouteTypes {
     | '/_authenticated/insights'
     | '/_authenticated/islamic'
     | '/_authenticated/mind'
+    | '/_authenticated/modes'
     | '/_authenticated/nutrition'
+    | '/_authenticated/sensors'
     | '/_authenticated/settings'
     | '/_authenticated/sleep'
     | '/_authenticated/study'
@@ -272,11 +296,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/sensors': {
+      id: '/_authenticated/sensors'
+      path: '/sensors'
+      fullPath: '/sensors'
+      preLoaderRoute: typeof AuthenticatedSensorsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/nutrition': {
       id: '/_authenticated/nutrition'
       path: '/nutrition'
       fullPath: '/nutrition'
       preLoaderRoute: typeof AuthenticatedNutritionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/modes': {
+      id: '/_authenticated/modes'
+      path: '/modes'
+      fullPath: '/modes'
+      preLoaderRoute: typeof AuthenticatedModesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/mind': {
@@ -347,7 +385,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInsightsRoute: typeof AuthenticatedInsightsRoute
   AuthenticatedIslamicRoute: typeof AuthenticatedIslamicRoute
   AuthenticatedMindRoute: typeof AuthenticatedMindRoute
+  AuthenticatedModesRoute: typeof AuthenticatedModesRoute
   AuthenticatedNutritionRoute: typeof AuthenticatedNutritionRoute
+  AuthenticatedSensorsRoute: typeof AuthenticatedSensorsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedSleepRoute: typeof AuthenticatedSleepRoute
   AuthenticatedStudyRoute: typeof AuthenticatedStudyRoute
@@ -362,7 +402,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInsightsRoute: AuthenticatedInsightsRoute,
   AuthenticatedIslamicRoute: AuthenticatedIslamicRoute,
   AuthenticatedMindRoute: AuthenticatedMindRoute,
+  AuthenticatedModesRoute: AuthenticatedModesRoute,
   AuthenticatedNutritionRoute: AuthenticatedNutritionRoute,
+  AuthenticatedSensorsRoute: AuthenticatedSensorsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedSleepRoute: AuthenticatedSleepRoute,
   AuthenticatedStudyRoute: AuthenticatedStudyRoute,
