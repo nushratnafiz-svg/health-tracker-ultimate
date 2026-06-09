@@ -17,7 +17,7 @@ function AuthedLayout() {
   }, [loading, user, navigate]);
 
   if (loading || !user) {
-    return <div className="dark min-h-screen flex items-center justify-center text-muted-foreground">Loading…</div>;
+    return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Loading…</div>;
   }
   return (
     <AppShell>
