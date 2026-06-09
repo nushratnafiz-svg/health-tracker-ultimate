@@ -82,10 +82,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Health Tracer Ultimate — AI Health, Fitness & Islamic Companion" },
       { name: "description", content: "All-in-one AI health, fitness, nutrition, sleep, prayer, study, mood and wellness companion. Beautiful dark UI, fully responsive." },
       { name: "author", content: "Health Tracer" },
-      { property: "og:title", content: "Health Tracer Ultimate" },
-      { property: "og:description", content: "AI-powered health, fitness and Islamic lifestyle companion." },
+      { property: "og:title", content: "Health Tracer Ultimate — AI Health, Fitness & Islamic Companion" },
+      { property: "og:description", content: "All-in-one AI health, fitness, nutrition, sleep, prayer, study, mood and wellness companion. Beautiful dark UI, fully responsive." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Health Tracer Ultimate — AI Health, Fitness & Islamic Companion" },
+      { name: "twitter:description", content: "All-in-one AI health, fitness, nutrition, sleep, prayer, study, mood and wellness companion. Beautiful dark UI, fully responsive." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/68acade0-a2be-4e1f-898a-95ed72793429" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/68acade0-a2be-4e1f-898a-95ed72793429" },
     ],
     links: [
       {
