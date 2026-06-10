@@ -165,3 +165,49 @@ function sleepHours(s: { bedtime: string; wake_time: string }) {
   const ms = new Date(s.wake_time).getTime() - new Date(s.bedtime).getTime();
   return (ms / 3_600_000).toFixed(1);
 }
+
+function Speedometer({ score }: { score: number }) {
+  // Semi-circular gauge 0..100. Arc length ≈ π*r
+  const r = 110, cx = 140, cy = 130;
+  const pct = Math.max(0, Math.min(100, score)) / 100;
+  const angle = Math.PI * (1 - pct); // π..0
+  const x = cx + r * Math.cos(angle);
+  const y = cy - r * Math.sin(angle);
+  const arcLen = Math.PI * r;
+  const label = score >= 80 ? "Excellent" : score >= 60 ? "Strong" : score >= 40 ? "Building" : score >= 20 ? "Low" : "Start now";
+  return (
+    <GlassCard className="p-5 flex flex-wrap items-center gap-6">
+      <motion.div initial={{opacity:0, scale:0.95}} animate={{opacity:1, scale:1}} className="relative">
+        <svg width={280} height={170} viewBox="0 0 280 170">
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0" x2="1">
+              <stop offset="0%" stopColor="var(--neon-blue)"/>
+              <stop offset="100%" stopColor="var(--neon-green)"/>
+            </linearGradient>
+          </defs>
+          <path d={`M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}`} stroke="color-mix(in oklab, white 10%, transparent)" strokeWidth={16} fill="none" strokeLinecap="round"/>
+          <path d={`M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}`} stroke="url(#gaugeGrad)" strokeWidth={16} fill="none" strokeLinecap="round"
+            strokeDasharray={`${pct*arcLen} ${arcLen}`}/>
+          <line x1={cx} y1={cy} x2={x} y2={y} stroke="var(--foreground)" strokeWidth={3} strokeLinecap="round"/>
+          <circle cx={cx} cy={cy} r={8} fill="var(--foreground)"/>
+          <text x={cx} y={cy-30} textAnchor="middle" className="fill-foreground" style={{ font: "bold 36px var(--font-display)" }}>{score}</text>
+          <text x={cx} y={cy-10} textAnchor="middle" className="fill-muted-foreground" style={{ font: "10px var(--font-sans)" }}>/ 100</text>
+        </svg>
+      </motion.div>
+      <div className="flex-1 min-w-[200px]">
+        <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Health speed</div>
+        <h2 className="font-display text-2xl font-semibold gradient-text">{label}</h2>
+        <p className="text-sm text-muted-foreground mt-1">Live score from steps, water, calories, sleep, prayers and study. Tap the floating coach for tips.</p>
+      </div>
+    </GlassCard>
+  );
+}
+
+function QuickLink({ to, icon: Icon, label }: { to: string; icon: any; label: string }) {
+  return (
+    <Link to={to as any} className="glass rounded-2xl p-4 flex items-center gap-3 hover:bg-white/5 transition">
+      <div className="size-10 rounded-xl gradient-bg flex items-center justify-center text-black"><Icon className="size-5"/></div>
+      <div className="text-sm font-medium">{label}</div>
+    </Link>
+  );
+}
