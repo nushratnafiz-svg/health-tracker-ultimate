@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useAuth } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { Toaster } from "sonner";
+import { CountdownBar } from "@/components/CountdownBar";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -23,6 +24,7 @@ function AuthedLayout() {
     <AppShell>
       <Outlet />
       <Toaster theme="dark" position="top-right" />
+      <CountdownBar />
     </AppShell>
   );
 }
