@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GlassCard } from "@/components/GlassCard";
-import { Moon, Brain, Dumbbell, Sparkles, HeartHandshake, Car, BookOpen, Smile, Zap, Coffee, Eye, Wind } from "lucide-react";
+import { Moon, Brain, Dumbbell, Sparkles, HeartHandshake, Car, BookOpen, Smile, Zap, Coffee, Eye, Wind, Stethoscope, Hospital, Headphones, Flame, Bike, Waves, TreePine, Music } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/modes")({
   head: () => ({ meta: [{ title: "Modes — Health Tracer" }] }),
@@ -20,13 +21,22 @@ const MODES = [
   { icon: Zap, title: "Energy boost", text: "Quick stretches & tips.", to: "/insights", color: "from-lime-400 to-green-400" },
   { icon: Coffee, title: "Hydration", text: "Drink reminders.", to: "/dashboard", color: "from-sky-400 to-blue-400" },
   { icon: Eye, title: "Screen break", text: "20-20-20 rule timer.", to: "/mind", color: "from-violet-400 to-fuchsia-400" },
+  { icon: Stethoscope, title: "Diagnose", text: "AI symptom checker.", to: "/diagnose", color: "from-emerald-400 to-teal-400" },
+  { icon: Hospital, title: "Hospitals", text: "Find & call nearby.", to: "/hospitals", color: "from-teal-400 to-cyan-400" },
+  { icon: Headphones, title: "Deep focus", text: "Brown & white noise.", to: "/study", color: "from-zinc-400 to-slate-400" },
+  { icon: Flame, title: "HIIT", text: "Interval cardio timer.", to: "/sensors", color: "from-red-400 to-orange-400" },
+  { icon: Bike, title: "Cycling", text: "GPS + cadence.", to: "/sensors", color: "from-green-400 to-emerald-400" },
+  { icon: Waves, title: "Ocean sounds", text: "Calm wave loops.", to: "/mind", color: "from-blue-400 to-teal-400" },
+  { icon: TreePine, title: "Forest", text: "Birds + nature.", to: "/mind", color: "from-green-400 to-lime-400" },
+  { icon: Music, title: "Lo-fi", text: "Chill study beats.", to: "/study", color: "from-purple-400 to-pink-400" },
 ] as const;
 
 function ModesPage() {
+  const { t } = useI18n();
   return (
     <div className="space-y-6 max-w-6xl">
       <header>
-        <h1 className="font-display text-3xl font-bold">Pick a <span className="gradient-text">mode</span></h1>
+        <h1 className="font-display text-3xl font-bold">{t("pickMode")}</h1>
         <p className="text-sm text-muted-foreground mt-1">Square, easy to tap. One tap to jump into any mode.</p>
       </header>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">

@@ -1,0 +1,53 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type Lang = "en" | "bn";
+
+const DICT = {
+  en: {
+    dashboard: "Dashboard", modes: "Modes", sensors: "Sensors", health: "Health",
+    nutrition: "Nutrition", sleep: "Sleep", islamic: "Islamic", study: "Study",
+    mind: "Mind", goals: "Goals", insights: "Insights", calendar: "Calendar",
+    emergency: "Emergency", settings: "Settings", hospitals: "Hospitals",
+    diagnose: "Diagnose", signOut: "Sign out", language: "Language",
+    pickMode: "Pick a mode", searchHospitals: "Search hospitals, city, specialty…",
+    call: "Call", directions: "Directions", aiDiagnosis: "AI Symptom Checker",
+    diagnoseHint: "Describe your symptoms. AI will suggest possible conditions, doctor type, nearby hospitals & typical medicines. Not a substitute for a real doctor.",
+    analyze: "Analyze symptoms", saving: "Saving…",
+  },
+  bn: {
+    dashboard: "ড্যাশবোর্ড", modes: "মোড", sensors: "সেন্সর", health: "স্বাস্থ্য",
+    nutrition: "পুষ্টি", sleep: "ঘুম", islamic: "ইসলামিক", study: "পড়াশোনা",
+    mind: "মন", goals: "লক্ষ্য", insights: "বিশ্লেষণ", calendar: "ক্যালেন্ডার",
+    emergency: "জরুরি", settings: "সেটিংস", hospitals: "হাসপাতাল",
+    diagnose: "রোগ নির্ণয়", signOut: "সাইন আউট", language: "ভাষা",
+    pickMode: "একটি মোড বাছুন", searchHospitals: "হাসপাতাল, শহর, বিভাগ খুঁজুন…",
+    call: "কল", directions: "দিকনির্দেশ", aiDiagnosis: "এআই উপসর্গ চেকার",
+    diagnoseHint: "আপনার উপসর্গ লিখুন। এআই সম্ভাব্য রোগ, কোন ডাক্তার দেখাবেন, কাছের হাসপাতাল ও সাধারণ ওষুধের পরামর্শ দেবে। এটি প্রকৃত ডাক্তারের বিকল্প নয়।",
+    analyze: "উপসর্গ বিশ্লেষণ করুন", saving: "সংরক্ষণ হচ্ছে…",
+  },
+} as const;
+
+type Key = keyof typeof DICT["en"];
+
+const Ctx = createContext<{ lang: Lang; t: (k: Key) => string; toggle: () => void; set: (l: Lang) => void }>({
+  lang: "en", t: (k) => DICT.en[k], toggle: () => {}, set: () => {},
+});
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLang] = useState<Lang>("en");
+  useEffect(() => {
+    const saved = (typeof window !== "undefined" && (localStorage.getItem("ht-lang") as Lang)) || "en";
+    setLang(saved);
+  }, []);
+  useEffect(() => {
+    if (typeof document !== "undefined") document.documentElement.lang = lang;
+    try { localStorage.setItem("ht-lang", lang); } catch {}
+  }, [lang]);
+  const t = (k: Key) => DICT[lang][k] ?? DICT.en[k];
+  return (
+    <Ctx.Provider value={{ lang, t, toggle: () => setLang((l) => (l === "en" ? "bn" : "en")), set: setLang }}>
+      {children}
+    </Ctx.Provider>
+  );
+}
+export const useI18n = () => useContext(Ctx);
