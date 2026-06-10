@@ -6,7 +6,6 @@ import { useAuth } from "@/lib/auth";
 import { GlassCard } from "@/components/GlassCard";
 import { motion } from "framer-motion";
 import { Activity, Droplet, Flame, Moon, HeartPulse, Apple, Sparkles, Brain, Smile, ArrowRight, Download, Stethoscope, Layers } from "lucide-react";
-import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "Dashboard — Health Tracer" }] }),
@@ -18,7 +17,6 @@ const todayStart = () => { const d = new Date(); d.setHours(0,0,0,0); return d.t
 function Dashboard() {
   const { user } = useAuth();
   const uid = user!.id;
-  const { t } = useI18n();
   const [installEvt, setInstallEvt] = useState<any>(null);
   useEffect(() => {
     const h = (e: any) => { e.preventDefault(); setInstallEvt(e); };
