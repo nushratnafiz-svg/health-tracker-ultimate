@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/lib/auth";
 import { ThemeProvider } from "@/lib/theme";
 import { LanguageProvider } from "@/lib/i18n";
+import { CountdownProvider } from "@/lib/countdown";
 
 function NotFoundComponent() {
   return (
@@ -137,7 +138,9 @@ function RootComponent() {
       <ThemeProvider>
         <LanguageProvider>
           <AuthProvider>
-            <Outlet />
+            <CountdownProvider>
+              <Outlet />
+            </CountdownProvider>
           </AuthProvider>
         </LanguageProvider>
       </ThemeProvider>
