@@ -132,19 +132,122 @@ function Smash() {
   );
 }
 
+/* ============ Math Sprint ============ */
+function MathSprint() {
+  const [q, setQ] = useState({ a: 0, b: 0, op: "+" as "+"|"-"|"×" });
+  const [ans, setAns] = useState("");
+  const [score, setScore] = useState(0);
+  const [left, setLeft] = useState(30);
+  const [running, setRunning] = useState(false);
+  const gen = () => {
+    const ops = ["+","-","×"] as const;
+    const op = ops[Math.floor(Math.random()*3)];
+    const a = Math.floor(Math.random()*(op==="×"?12:50))+1;
+    const b = Math.floor(Math.random()*(op==="×"?12:50))+1;
+    setQ({ a, b, op }); setAns("");
+  };
+  useEffect(() => {
+    if (!running) return;
+    if (left <= 0) { setRunning(false); return; }
+    const id = setTimeout(()=>setLeft(l=>l-1), 1000);
+    return () => clearTimeout(id);
+  }, [running, left]);
+  const start = () => { setScore(0); setLeft(30); setRunning(true); gen(); };
+  const correct = q.op==="+" ? q.a+q.b : q.op==="-" ? q.a-q.b : q.a*q.b;
+  const submit = () => { if (Number(ans)===correct) setScore(s=>s+1); gen(); };
+  return (
+    <div className="space-y-2 text-center">
+      <div className="text-3xl font-display font-bold">{running ? `${q.a} ${q.op} ${q.b} = ?` : "Solve as many as you can in 30s"}</div>
+      <div className="flex gap-2 justify-center">
+        <input value={ans} disabled={!running} onChange={(e)=>setAns(e.target.value)} onKeyDown={(e)=>e.key==="Enter"&&submit()} className="w-28 bg-white/5 rounded-xl px-3 py-2 text-center" type="number"/>
+        <button onClick={running?submit:start} className="gradient-bg text-black rounded-xl px-3 py-2 font-semibold">{running?"OK":"Start"}</button>
+      </div>
+      <div className="text-xs text-muted-foreground">Score: {score} · Time: {left}s</div>
+    </div>
+  );
+}
+
+/* ============ Tap Sequence (Simon-style) ============ */
+function TapSequence() {
+  const colors = ["bg-emerald-500","bg-sky-500","bg-amber-500","bg-rose-500"];
+  const [seq, setSeq] = useState<number[]>([]);
+  const [step, setStep] = useState(0);
+  const [showing, setShowing] = useState(false);
+  const [active, setActive] = useState<number | null>(null);
+  const play = (s: number[]) => {
+    setShowing(true);
+    s.forEach((n, i) => {
+      setTimeout(()=>setActive(n), i*500);
+      setTimeout(()=>setActive(null), i*500+350);
+    });
+    setTimeout(()=>{ setShowing(false); setStep(0); }, s.length*500);
+  };
+  const next = () => { const s = [...seq, Math.floor(Math.random()*4)]; setSeq(s); play(s); };
+  const tap = (i: number) => {
+    if (showing || seq.length===0) return;
+    if (seq[step]===i) {
+      if (step+1===seq.length) setTimeout(next, 400);
+      else setStep(step+1);
+    } else { setSeq([]); setStep(0); }
+  };
+  return (
+    <div>
+      <div className="grid grid-cols-2 gap-2">
+        {colors.map((c,i)=>(
+          <button key={i} disabled={showing} onClick={()=>tap(i)} className={`aspect-square rounded-xl ${c} ${active===i?"opacity-100 scale-105":"opacity-50"} transition-all`}/>
+        ))}
+      </div>
+      <div className="flex items-center justify-between mt-2 text-xs">
+        <span className="text-muted-foreground">Length: {seq.length}</span>
+        <button onClick={()=>{ setSeq([]); next(); }} className="glass rounded-lg px-2 py-1">{seq.length===0?"Start":"Restart"}</button>
+      </div>
+    </div>
+  );
+}
+
+/* ============ Word Scramble ============ */
+const WORDS = ["health","mindful","breathe","focus","calm","nutrient","hydrate","sleep","strong","peace","balance","gratitude"];
+function Scramble() {
+  const [w, setW] = useState("");
+  const [s, setS] = useState("");
+  const [a, setA] = useState("");
+  const [score, setScore] = useState(0);
+  const next = () => {
+    const x = WORDS[Math.floor(Math.random()*WORDS.length)];
+    setW(x); setS(x.split("").sort(()=>Math.random()-0.5).join("")); setA("");
+  };
+  useEffect(next, []);
+  const submit = () => { if (a.toLowerCase()===w) setScore(x=>x+1); next(); };
+  return (
+    <div className="space-y-2 text-center">
+      <div className="text-2xl font-display tracking-widest">{s}</div>
+      <div className="flex gap-2 justify-center">
+        <input value={a} onChange={(e)=>setA(e.target.value)} onKeyDown={(e)=>e.key==="Enter"&&submit()} className="bg-white/5 rounded-xl px-3 py-2 text-sm"/>
+        <button onClick={submit} className="gradient-bg text-black rounded-xl px-3 py-2 text-sm font-semibold">OK</button>
+        <button onClick={next} className="glass rounded-xl px-3 py-2 text-sm">Skip</button>
+      </div>
+      <div className="text-xs text-muted-foreground">Score: {score}</div>
+    </div>
+  );
+}
+
 export function MindGames({ mode = "default" }: { mode?: GameMode }) {
   const { t } = useI18n();
   const list = mode === "focus"
-    ? [{ k:"reaction", title: t("reaction"), node: <Reaction/> }, { k:"stroop", title: t("colorMatch"), node: <Stroop/> }]
+    ? [{ k:"reaction", title: t("reaction"), node: <Reaction/> }, { k:"stroop", title: t("colorMatch"), node: <Stroop/> }, { k:"math", title:"Math sprint", node:<MathSprint/> }, { k:"tap", title:"Tap sequence", node:<TapSequence/> }]
     : mode === "calm"
-    ? [{ k:"breath", title: "Box breathing", node: <Breathing pattern={[4,4,4,4]}/> }, { k:"memory", title: t("memory"), node: <Memory size={4}/> }]
+    ? [{ k:"breath", title: "Box breathing", node: <Breathing pattern={[4,4,4,4]}/> }, { k:"memory", title: t("memory"), node: <Memory size={4}/> }, { k:"scramble", title:"Word scramble", node:<Scramble/> }]
     : mode === "anger"
-    ? [{ k:"smash", title: "Smash board", node: <Smash/> }, { k:"breath", title: "4-7-8 breathing", node: <Breathing pattern={[4,7,8,0]}/> }]
+    ? [{ k:"smash", title: "Smash board", node: <Smash/> }, { k:"breath", title: "4-7-8 breathing", node: <Breathing pattern={[4,7,8,0]}/> }, { k:"tap", title:"Tap sequence", node:<TapSequence/> }]
     : [
         { k:"reaction", title: t("reaction"), node: <Reaction/> },
         { k:"memory", title: t("memory"), node: <Memory size={4}/> },
         { k:"stroop", title: t("colorMatch"), node: <Stroop/> },
         { k:"breath", title: "Box breathing", node: <Breathing pattern={[4,4,4,4]}/> },
+        { k:"math", title:"Math sprint", node:<MathSprint/> },
+        { k:"tap", title:"Tap sequence", node:<TapSequence/> },
+        { k:"scramble", title:"Word scramble", node:<Scramble/> },
+        { k:"smash", title:"Smash board", node:<Smash/> },
       ];
 
   return (

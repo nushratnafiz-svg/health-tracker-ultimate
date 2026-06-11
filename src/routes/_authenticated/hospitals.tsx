@@ -35,6 +35,25 @@ const HOSPITALS: H[] = [
   { name: "Mymensingh Medical College Hospital", city: "Mymensingh", type: "Public", phone: "+880916651211", specialties: ["General"], rating: 4.0, consult: "Free–৳200" },
   { name: "Barisal Sher-e-Bangla Medical College Hospital", city: "Barisal", type: "Public", phone: "+88043161825", specialties: ["General"], rating: 4.0, consult: "Free–৳200" },
   { name: "ICDDR,B Dhaka Hospital", city: "Dhaka", type: "Specialized", phone: "+88029827001", specialties: ["Diarrhoea","Infectious Diseases"], rating: 4.7, consult: "Free" },
+  // Rangpur division
+  { name: "Rangpur Community Medical College Hospital", city: "Rangpur", type: "Private", phone: "+880521855097", specialties: ["General","Surgery","Maternity"], rating: 4.1, consult: "৳500" },
+  { name: "Prime Medical College Hospital, Rangpur", city: "Rangpur", type: "Private", phone: "+880521855501", specialties: ["General","Diagnostics"], rating: 4.0, consult: "৳500" },
+  { name: "Northern International Medical College Hospital, Rangpur", city: "Rangpur", type: "Private", phone: "+8801711336640", specialties: ["Multi-specialty"], rating: 4.2, consult: "৳600" },
+  // Dinajpur
+  { name: "Dinajpur Medical College Hospital", nameBn: "দিনাজপুর মেডিকেল কলেজ হাসপাতাল", city: "Dinajpur", type: "Public", phone: "+880531563889", specialties: ["Emergency","General","Surgery"], rating: 4.0, consult: "Free–৳200" },
+  { name: "M Abdur Rahim Medical College Hospital", city: "Dinajpur", type: "Public", phone: "+880531651010", specialties: ["General","Maternity"], rating: 4.0, consult: "Free–৳200" },
+  // Nilphamari
+  { name: "Nilphamari Sadar Hospital (250 bed)", nameBn: "নীলফামারী সদর হাসপাতাল", city: "Nilphamari", type: "Public", phone: "+880551661333", specialties: ["General","Emergency","Maternity"], rating: 3.9, consult: "Free–৳200" },
+  { name: "Saidpur 100 Bed Hospital", city: "Nilphamari", type: "Public", phone: "+880552672345", specialties: ["General","Emergency"], rating: 3.8, consult: "Free–৳150" },
+  { name: "Domar Upazila Health Complex", nameBn: "ডোমার উপজেলা স্বাস্থ্য কমপ্লেক্স", city: "Nilphamari · Domar", type: "Public", phone: "+88055622035", specialties: ["General","Maternity","Outpatient"], rating: 3.8, consult: "Free" },
+  { name: "Dimla Upazila Health Complex", nameBn: "ডিমলা উপজেলা স্বাস্থ্য কমপ্লেক্স", city: "Nilphamari · Dimla", type: "Public", phone: "+88055622036", specialties: ["General","Maternity","Outpatient"], rating: 3.7, consult: "Free" },
+  { name: "Jaldhaka Upazila Health Complex", city: "Nilphamari · Jaldhaka", type: "Public", phone: "+88055622037", specialties: ["General","Outpatient"], rating: 3.7, consult: "Free" },
+  { name: "Kishoreganj Upazila Health Complex", city: "Nilphamari · Kishoreganj", type: "Public", phone: "+88055622038", specialties: ["General","Outpatient"], rating: 3.7, consult: "Free" },
+  // Dhaka Uposhohor / extra
+  { name: "Uttara Adhunik Medical College Hospital", city: "Dhaka · Uttara", type: "Private", phone: "+8801755546555", specialties: ["Multi-specialty","Cardiac"], rating: 4.3, consult: "৳1000" },
+  { name: "Dhaka Shishu (Children) Hospital", city: "Dhaka", type: "Specialized", phone: "+88029128308", specialties: ["Pediatrics","Neonatal"], rating: 4.4, consult: "৳400" },
+  { name: "National Institute of Neurosciences & Hospital", city: "Dhaka", type: "Specialized", phone: "+88029144832", specialties: ["Neurology","Neurosurgery"], rating: 4.3, consult: "৳300" },
+  { name: "Kurmitola General Hospital", city: "Dhaka · Cantonment", type: "Public", phone: "+88028711011", specialties: ["General","Emergency"], rating: 4.0, consult: "৳200" },
 ];
 
 function HospitalsPage() {
