@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 import { AICoach } from "./AICoach";
 import { useTheme } from "@/lib/theme";
 import { useI18n } from "@/lib/i18n";
+import { useBackgroundTracker } from "@/lib/background-tracker";
+import { MapPin, Footprints, Save } from "lucide-react";
 
 const NAV = [
   { to: "/dashboard", key: "dashboard", icon: LayoutDashboard },
@@ -37,6 +39,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const { theme, toggle } = useTheme();
   const { lang, t, toggle: toggleLang } = useI18n();
+  const bg = useBackgroundTracker();
 
   const signOut = async () => {
     await supabase.auth.signOut();
@@ -129,6 +132,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
       <AICoach />
+      <BackgroundTrackerPill />
+    </div>
+  );
+}
+
+function BackgroundTrackerPill() {
+  const { gpsOn, stepsOn, distance, steps, toggleGps, toggleSteps, saveAndReset } = useBackgroundTracker();
+  return (
+    <div className="fixed bottom-4 right-4 z-30 glass rounded-2xl px-3 py-2 flex items-center gap-2 text-xs">
+      <button onClick={toggleGps} title="Background GPS" className={`size-8 rounded-lg flex items-center justify-center ${gpsOn ? "gradient-bg text-black" : "bg-white/5"}`}><MapPin className="size-4"/></button>
+      <button onClick={toggleSteps} title="Background steps" className={`size-8 rounded-lg flex items-center justify-center ${stepsOn ? "gradient-bg text-black" : "bg-white/5"}`}><Footprints className="size-4"/></button>
+      <div className="font-mono leading-tight">
+        <div>{Math.round(distance)}m</div>
+        <div>{steps} st</div>
+      </div>
+      {(distance > 0 || steps > 0) && (
+        <button onClick={saveAndReset} title="Save" className="size-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center"><Save className="size-4"/></button>
+      )}
     </div>
   );
 }
