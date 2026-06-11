@@ -39,7 +39,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const { theme, toggle } = useTheme();
   const { lang, t, toggle: toggleLang } = useI18n();
-  const bg = useBackgroundTracker();
 
   const signOut = async () => {
     await supabase.auth.signOut();
