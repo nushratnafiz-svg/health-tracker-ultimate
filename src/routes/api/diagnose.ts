@@ -39,7 +39,7 @@ Return ONLY the JSON object.`;
           const userContent: any[] = [{ type: "text", text: textPrompt }];
           if (body.image) userContent.push({ type: "image", image: body.image });
           const { text } = await generateText({
-            model: gateway("google/gemini-2.5-flash"),
+            model: gateway("openai/gpt-5"),
             system: SYSTEM,
             messages: [{ role: "user", content: userContent }],
           });

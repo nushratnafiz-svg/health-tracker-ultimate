@@ -80,7 +80,7 @@ function Dashboard() {
       <header className="flex items-end justify-between flex-wrap gap-3">
         <div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold">Hello, <span className="gradient-text">{profile.data?.full_name?.split(" ")[0] ?? "friend"}</span></h1>
-          <p className="text-muted-foreground text-sm">Your health snapshot for {new Date().toLocaleDateString(undefined,{weekday:"long", month:"long", day:"numeric"})}</p>
+          <p className="text-muted-foreground text-sm">Your health snapshot for {new Date().toLocaleDateString(undefined,{weekday:"long", month:"long", day:"numeric"})} · <span className="text-primary">Resets at midnight · history kept in charts</span></p>
         </div>
         <div className="flex items-center gap-2">
           {installEvt && (
