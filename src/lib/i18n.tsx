@@ -26,6 +26,12 @@ const DICT = {
     colorMatch: "Color match", focusMode: "Focus", calmMode: "Calm", angerMode: "Anger relief",
     tapWhenGreen: "Tap when green", flipPairs: "Flip and match the pairs",
     matchWord: "Match the word with the color it's written in",
+    bgTracking: "Background tracking",
+    bgGps: "GPS", bgSteps: "Steps",
+    quickAdd: "Quick add", addedMeal: "Meal added",
+    monthHistory: "30-day history", resetsDaily: "Resets at midnight",
+    download: "Download app", searchFood: "Search food (rice, egg, chicken…)",
+    bnHospitals: "Bangladesh hospitals", math: "Math sprint", tap: "Tap sequence", scramble: "Word scramble",
   },
   bn: {
     dashboard: "ড্যাশবোর্ড", modes: "মোড", sensors: "সেন্সর", health: "স্বাস্থ্য",
@@ -50,6 +56,12 @@ const DICT = {
     colorMatch: "রঙ মেলান", focusMode: "ফোকাস", calmMode: "শান্ত", angerMode: "রাগ প্রশমন",
     tapWhenGreen: "সবুজ হলে টাচ করুন", flipPairs: "জোড়া মেলান",
     matchWord: "যে রঙে লেখা সেই রঙ বেছে নিন",
+    bgTracking: "ব্যাকগ্রাউন্ড ট্র্যাকিং",
+    bgGps: "জিপিএস", bgSteps: "পদক্ষেপ",
+    quickAdd: "দ্রুত যোগ", addedMeal: "খাবার যোগ হয়েছে",
+    monthHistory: "৩০ দিনের ইতিহাস", resetsDaily: "প্রতিদিন রাত ১২টায় রিসেট",
+    download: "অ্যাপ ডাউনলোড", searchFood: "খাবার খুঁজুন (ভাত, ডিম, মুরগি…)",
+    bnHospitals: "বাংলাদেশের হাসপাতাল", math: "ম্যাথ স্প্রিন্ট", tap: "ট্যাপ সিকোয়েন্স", scramble: "শব্দ সাজান",
   },
 } as const;
 
