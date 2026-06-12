@@ -77,6 +77,7 @@ function HospitalsPage() {
   const { t, lang } = useI18n();
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<"All"|"Public"|"Private"|"Specialized">("All");
+  const [book, setBook] = useState<{ doctor: string; hospital: string } | null>(null);
 
   const list = useMemo(() => {
     const qq = q.trim().toLowerCase();
@@ -154,7 +155,10 @@ function HospitalsPage() {
                       {d.days && <div className="text-[11px] text-muted-foreground">🕒 {d.days}</div>}
                       <div className="flex items-center justify-between mt-1">
                         <span className="text-[11px] text-primary">Fee: {d.fee ?? "—"}</span>
-                        {d.phone && <a href={`tel:${d.phone}`} className="text-[11px] underline">Call</a>}
+                        <div className="flex gap-2">
+                          <button onClick={()=>setBook({doctor:d.name, hospital:h.name})} className="text-[11px] px-2 py-0.5 rounded gradient-bg text-black font-semibold">Book</button>
+                          {d.phone && <a href={`tel:${d.phone}`} className="text-[11px] underline">Call</a>}
+                        </div>
                       </div>
                     </li>
                   ))}
@@ -165,6 +169,25 @@ function HospitalsPage() {
         ))}
         {list.length === 0 && <div className="text-sm text-muted-foreground col-span-full text-center py-8">No hospitals match your search.</div>}
       </div>
+
+      {book && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onClick={()=>setBook(null)}>
+          <GlassCard className="max-w-md w-full p-5" onClick={(e:any)=>e.stopPropagation()}>
+            <h2 className="font-bold mb-1">Book appointment</h2>
+            <div className="text-sm text-muted-foreground mb-3">{book.doctor} · {book.hospital}</div>
+            <form onSubmit={(e)=>{e.preventDefault(); alert("Appointment requested. We'll confirm via SMS shortly."); setBook(null);}} className="space-y-2">
+              <input required placeholder="Patient name" className="w-full glass rounded-lg px-3 py-2 text-sm bg-transparent"/>
+              <input required type="tel" placeholder="Phone (e.g. 017xxxxxxxx)" className="w-full glass rounded-lg px-3 py-2 text-sm bg-transparent"/>
+              <input required type="date" className="w-full glass rounded-lg px-3 py-2 text-sm bg-transparent"/>
+              <textarea rows={2} placeholder="Brief symptoms (optional)" className="w-full glass rounded-lg px-3 py-2 text-sm bg-transparent"/>
+              <div className="flex gap-2 pt-2">
+                <button type="button" onClick={()=>setBook(null)} className="square-btn glass flex-1">Cancel</button>
+                <button type="submit" className="square-btn gradient-bg text-black flex-1">Request booking</button>
+              </div>
+            </form>
+          </GlassCard>
+        </div>
+      )}
     </div>
   );
 }
