@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiDiagnoseRouteImport } from './routes/api/diagnose'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AuthenticatedVirusRouteImport } from './routes/_authenticated/virus'
 import { Route as AuthenticatedStudyRouteImport } from './routes/_authenticated/study'
 import { Route as AuthenticatedSleepRouteImport } from './routes/_authenticated/sleep'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
@@ -28,9 +29,12 @@ import { Route as AuthenticatedHospitalsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedHealthRouteImport } from './routes/_authenticated/health'
 import { Route as AuthenticatedGoalsRouteImport } from './routes/_authenticated/goals'
 import { Route as AuthenticatedEmergencyRouteImport } from './routes/_authenticated/emergency'
+import { Route as AuthenticatedDisastersRouteImport } from './routes/_authenticated/disasters'
+import { Route as AuthenticatedDiagnosticsRouteImport } from './routes/_authenticated/diagnostics'
 import { Route as AuthenticatedDiagnoseRouteImport } from './routes/_authenticated/diagnose'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
+import { Route as AuthenticatedArticlesRouteImport } from './routes/_authenticated/articles'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -55,6 +59,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedVirusRoute = AuthenticatedVirusRouteImport.update({
+  id: '/virus',
+  path: '/virus',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedStudyRoute = AuthenticatedStudyRouteImport.update({
   id: '/study',
@@ -126,6 +135,17 @@ const AuthenticatedEmergencyRoute = AuthenticatedEmergencyRouteImport.update({
   path: '/emergency',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDisastersRoute = AuthenticatedDisastersRouteImport.update({
+  id: '/disasters',
+  path: '/disasters',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDiagnosticsRoute =
+  AuthenticatedDiagnosticsRouteImport.update({
+    id: '/diagnostics',
+    path: '/diagnostics',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDiagnoseRoute = AuthenticatedDiagnoseRouteImport.update({
   id: '/diagnose',
   path: '/diagnose',
@@ -141,13 +161,21 @@ const AuthenticatedCalendarRoute = AuthenticatedCalendarRouteImport.update({
   path: '/calendar',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedArticlesRoute = AuthenticatedArticlesRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/articles': typeof AuthenticatedArticlesRoute
   '/calendar': typeof AuthenticatedCalendarRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/diagnose': typeof AuthenticatedDiagnoseRoute
+  '/diagnostics': typeof AuthenticatedDiagnosticsRoute
+  '/disasters': typeof AuthenticatedDisastersRoute
   '/emergency': typeof AuthenticatedEmergencyRoute
   '/goals': typeof AuthenticatedGoalsRoute
   '/health': typeof AuthenticatedHealthRoute
@@ -162,15 +190,19 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/sleep': typeof AuthenticatedSleepRoute
   '/study': typeof AuthenticatedStudyRoute
+  '/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/articles': typeof AuthenticatedArticlesRoute
   '/calendar': typeof AuthenticatedCalendarRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/diagnose': typeof AuthenticatedDiagnoseRoute
+  '/diagnostics': typeof AuthenticatedDiagnosticsRoute
+  '/disasters': typeof AuthenticatedDisastersRoute
   '/emergency': typeof AuthenticatedEmergencyRoute
   '/goals': typeof AuthenticatedGoalsRoute
   '/health': typeof AuthenticatedHealthRoute
@@ -185,6 +217,7 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/sleep': typeof AuthenticatedSleepRoute
   '/study': typeof AuthenticatedStudyRoute
+  '/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
 }
@@ -193,9 +226,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/_authenticated/articles': typeof AuthenticatedArticlesRoute
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/diagnose': typeof AuthenticatedDiagnoseRoute
+  '/_authenticated/diagnostics': typeof AuthenticatedDiagnosticsRoute
+  '/_authenticated/disasters': typeof AuthenticatedDisastersRoute
   '/_authenticated/emergency': typeof AuthenticatedEmergencyRoute
   '/_authenticated/goals': typeof AuthenticatedGoalsRoute
   '/_authenticated/health': typeof AuthenticatedHealthRoute
@@ -210,6 +246,7 @@ export interface FileRoutesById {
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/sleep': typeof AuthenticatedSleepRoute
   '/_authenticated/study': typeof AuthenticatedStudyRoute
+  '/_authenticated/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
 }
@@ -218,9 +255,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/articles'
     | '/calendar'
     | '/dashboard'
     | '/diagnose'
+    | '/diagnostics'
+    | '/disasters'
     | '/emergency'
     | '/goals'
     | '/health'
@@ -235,15 +275,19 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sleep'
     | '/study'
+    | '/virus'
     | '/api/chat'
     | '/api/diagnose'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/articles'
     | '/calendar'
     | '/dashboard'
     | '/diagnose'
+    | '/diagnostics'
+    | '/disasters'
     | '/emergency'
     | '/goals'
     | '/health'
@@ -258,6 +302,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sleep'
     | '/study'
+    | '/virus'
     | '/api/chat'
     | '/api/diagnose'
   id:
@@ -265,9 +310,12 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/_authenticated/articles'
     | '/_authenticated/calendar'
     | '/_authenticated/dashboard'
     | '/_authenticated/diagnose'
+    | '/_authenticated/diagnostics'
+    | '/_authenticated/disasters'
     | '/_authenticated/emergency'
     | '/_authenticated/goals'
     | '/_authenticated/health'
@@ -282,6 +330,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings'
     | '/_authenticated/sleep'
     | '/_authenticated/study'
+    | '/_authenticated/virus'
     | '/api/chat'
     | '/api/diagnose'
   fileRoutesById: FileRoutesById
@@ -330,6 +379,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/chat'
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/virus': {
+      id: '/_authenticated/virus'
+      path: '/virus'
+      fullPath: '/virus'
+      preLoaderRoute: typeof AuthenticatedVirusRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/study': {
       id: '/_authenticated/study'
@@ -429,6 +485,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEmergencyRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/disasters': {
+      id: '/_authenticated/disasters'
+      path: '/disasters'
+      fullPath: '/disasters'
+      preLoaderRoute: typeof AuthenticatedDisastersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/diagnostics': {
+      id: '/_authenticated/diagnostics'
+      path: '/diagnostics'
+      fullPath: '/diagnostics'
+      preLoaderRoute: typeof AuthenticatedDiagnosticsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/diagnose': {
       id: '/_authenticated/diagnose'
       path: '/diagnose'
@@ -450,13 +520,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCalendarRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/articles': {
+      id: '/_authenticated/articles'
+      path: '/articles'
+      fullPath: '/articles'
+      preLoaderRoute: typeof AuthenticatedArticlesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedArticlesRoute: typeof AuthenticatedArticlesRoute
   AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDiagnoseRoute: typeof AuthenticatedDiagnoseRoute
+  AuthenticatedDiagnosticsRoute: typeof AuthenticatedDiagnosticsRoute
+  AuthenticatedDisastersRoute: typeof AuthenticatedDisastersRoute
   AuthenticatedEmergencyRoute: typeof AuthenticatedEmergencyRoute
   AuthenticatedGoalsRoute: typeof AuthenticatedGoalsRoute
   AuthenticatedHealthRoute: typeof AuthenticatedHealthRoute
@@ -471,12 +551,16 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedSleepRoute: typeof AuthenticatedSleepRoute
   AuthenticatedStudyRoute: typeof AuthenticatedStudyRoute
+  AuthenticatedVirusRoute: typeof AuthenticatedVirusRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedArticlesRoute: AuthenticatedArticlesRoute,
   AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDiagnoseRoute: AuthenticatedDiagnoseRoute,
+  AuthenticatedDiagnosticsRoute: AuthenticatedDiagnosticsRoute,
+  AuthenticatedDisastersRoute: AuthenticatedDisastersRoute,
   AuthenticatedEmergencyRoute: AuthenticatedEmergencyRoute,
   AuthenticatedGoalsRoute: AuthenticatedGoalsRoute,
   AuthenticatedHealthRoute: AuthenticatedHealthRoute,
@@ -491,6 +575,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedSleepRoute: AuthenticatedSleepRoute,
   AuthenticatedStudyRoute: AuthenticatedStudyRoute,
+  AuthenticatedVirusRoute: AuthenticatedVirusRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
