@@ -21,6 +21,7 @@ import { Route as AuthenticatedSensorsRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedNutritionRouteImport } from './routes/_authenticated/nutrition'
 import { Route as AuthenticatedModesRouteImport } from './routes/_authenticated/modes'
 import { Route as AuthenticatedMindRouteImport } from './routes/_authenticated/mind'
+import { Route as AuthenticatedMedicinesRouteImport } from './routes/_authenticated/medicines'
 import { Route as AuthenticatedIslamicRouteImport } from './routes/_authenticated/islamic'
 import { Route as AuthenticatedInsightsRouteImport } from './routes/_authenticated/insights'
 import { Route as AuthenticatedHospitalsRouteImport } from './routes/_authenticated/hospitals'
@@ -90,6 +91,11 @@ const AuthenticatedMindRoute = AuthenticatedMindRouteImport.update({
   path: '/mind',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedMedicinesRoute = AuthenticatedMedicinesRouteImport.update({
+  id: '/medicines',
+  path: '/medicines',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedIslamicRoute = AuthenticatedIslamicRouteImport.update({
   id: '/islamic',
   path: '/islamic',
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/hospitals': typeof AuthenticatedHospitalsRoute
   '/insights': typeof AuthenticatedInsightsRoute
   '/islamic': typeof AuthenticatedIslamicRoute
+  '/medicines': typeof AuthenticatedMedicinesRoute
   '/mind': typeof AuthenticatedMindRoute
   '/modes': typeof AuthenticatedModesRoute
   '/nutrition': typeof AuthenticatedNutritionRoute
@@ -170,6 +177,7 @@ export interface FileRoutesByTo {
   '/hospitals': typeof AuthenticatedHospitalsRoute
   '/insights': typeof AuthenticatedInsightsRoute
   '/islamic': typeof AuthenticatedIslamicRoute
+  '/medicines': typeof AuthenticatedMedicinesRoute
   '/mind': typeof AuthenticatedMindRoute
   '/modes': typeof AuthenticatedModesRoute
   '/nutrition': typeof AuthenticatedNutritionRoute
@@ -194,6 +202,7 @@ export interface FileRoutesById {
   '/_authenticated/hospitals': typeof AuthenticatedHospitalsRoute
   '/_authenticated/insights': typeof AuthenticatedInsightsRoute
   '/_authenticated/islamic': typeof AuthenticatedIslamicRoute
+  '/_authenticated/medicines': typeof AuthenticatedMedicinesRoute
   '/_authenticated/mind': typeof AuthenticatedMindRoute
   '/_authenticated/modes': typeof AuthenticatedModesRoute
   '/_authenticated/nutrition': typeof AuthenticatedNutritionRoute
@@ -218,6 +227,7 @@ export interface FileRouteTypes {
     | '/hospitals'
     | '/insights'
     | '/islamic'
+    | '/medicines'
     | '/mind'
     | '/modes'
     | '/nutrition'
@@ -240,6 +250,7 @@ export interface FileRouteTypes {
     | '/hospitals'
     | '/insights'
     | '/islamic'
+    | '/medicines'
     | '/mind'
     | '/modes'
     | '/nutrition'
@@ -263,6 +274,7 @@ export interface FileRouteTypes {
     | '/_authenticated/hospitals'
     | '/_authenticated/insights'
     | '/_authenticated/islamic'
+    | '/_authenticated/medicines'
     | '/_authenticated/mind'
     | '/_authenticated/modes'
     | '/_authenticated/nutrition'
@@ -368,6 +380,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMindRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/medicines': {
+      id: '/_authenticated/medicines'
+      path: '/medicines'
+      fullPath: '/medicines'
+      preLoaderRoute: typeof AuthenticatedMedicinesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/islamic': {
       id: '/_authenticated/islamic'
       path: '/islamic'
@@ -444,6 +463,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedHospitalsRoute: typeof AuthenticatedHospitalsRoute
   AuthenticatedInsightsRoute: typeof AuthenticatedInsightsRoute
   AuthenticatedIslamicRoute: typeof AuthenticatedIslamicRoute
+  AuthenticatedMedicinesRoute: typeof AuthenticatedMedicinesRoute
   AuthenticatedMindRoute: typeof AuthenticatedMindRoute
   AuthenticatedModesRoute: typeof AuthenticatedModesRoute
   AuthenticatedNutritionRoute: typeof AuthenticatedNutritionRoute
@@ -463,6 +483,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedHospitalsRoute: AuthenticatedHospitalsRoute,
   AuthenticatedInsightsRoute: AuthenticatedInsightsRoute,
   AuthenticatedIslamicRoute: AuthenticatedIslamicRoute,
+  AuthenticatedMedicinesRoute: AuthenticatedMedicinesRoute,
   AuthenticatedMindRoute: AuthenticatedMindRoute,
   AuthenticatedModesRoute: AuthenticatedModesRoute,
   AuthenticatedNutritionRoute: AuthenticatedNutritionRoute,
@@ -485,13 +506,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
