@@ -2,7 +2,7 @@ import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import {
   LayoutDashboard, HeartPulse, Apple, Moon, Sparkles, Brain, Target,
   CalendarDays, TrendingUp, Phone, Settings as SettingsIcon, LogOut, Menu, X, Gamepad2,
-  Radio, Layers, Sun, MoonStar, Hospital, Stethoscope, Languages,
+  Radio, Layers, Sun, MoonStar, Hospital, Stethoscope, Languages, Pill,
 } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "./Logo";
@@ -19,6 +19,7 @@ const NAV = [
   { to: "/modes", key: "modes", icon: Layers },
   { to: "/diagnose", key: "diagnose", icon: Stethoscope },
   { to: "/hospitals", key: "hospitals", icon: Hospital },
+  { to: "/medicines", key: "medicines", icon: Pill },
   { to: "/sensors", key: "sensors", icon: Radio },
   { to: "/health", key: "health", icon: HeartPulse },
   { to: "/nutrition", key: "nutrition", icon: Apple },
