@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { GlassCard } from "@/components/GlassCard";
-import { Hospital, Phone, MapPin, Search, Stethoscope, AlertTriangle } from "lucide-react";
+import { Hospital, Phone, MapPin, Search, Stethoscope, AlertTriangle, UserRound } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/hospitals")({
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/_authenticated/hospitals")({
 type H = {
   name: string; nameBn?: string; city: string; type: "Public" | "Private" | "Specialized";
   phone: string; specialties: string[]; rating: number; consult: string; lat?: number; lng?: number;
+  doctors?: { name: string; specialty: string; chamber?: string; phone?: string; fee?: string; days?: string }[];
 };
 
 const HOSPITALS: H[] = [
@@ -46,7 +47,23 @@ const HOSPITALS: H[] = [
   { name: "Nilphamari Sadar Hospital (250 bed)", nameBn: "নীলফামারী সদর হাসপাতাল", city: "Nilphamari", type: "Public", phone: "+880551661333", specialties: ["General","Emergency","Maternity"], rating: 3.9, consult: "Free–৳200" },
   { name: "Saidpur 100 Bed Hospital", city: "Nilphamari", type: "Public", phone: "+880552672345", specialties: ["General","Emergency"], rating: 3.8, consult: "Free–৳150" },
   { name: "Domar Upazila Health Complex", nameBn: "ডোমার উপজেলা স্বাস্থ্য কমপ্লেক্স", city: "Nilphamari · Domar", type: "Public", phone: "+88055622035", specialties: ["General","Maternity","Outpatient"], rating: 3.8, consult: "Free" },
-  { name: "Dimla Upazila Health Complex", nameBn: "ডিমলা উপজেলা স্বাস্থ্য কমপ্লেক্স", city: "Nilphamari · Dimla", type: "Public", phone: "+88055622036", specialties: ["General","Maternity","Outpatient"], rating: 3.7, consult: "Free" },
+  {
+    name: "Dimla Upazila Health Complex",
+    nameBn: "ডিমলা উপজেলা স্বাস্থ্য কমপ্লেক্স",
+    city: "Nilphamari · Dimla", type: "Public", phone: "+88055622036",
+    specialties: ["General","Maternity","Pediatrics","Outpatient","Emergency"],
+    rating: 3.9, consult: "Free",
+    doctors: [
+      { name: "Dr. Md. Mahbubur Rahman", specialty: "Upazila Health & Family Planning Officer (UHFPO)", chamber: "UHC Dimla, OPD Room 1", days: "Sun–Thu, 9am–2pm", fee: "Free" },
+      { name: "Dr. Farhana Akter", specialty: "Medicine (RMO)", chamber: "UHC Dimla, Room 3", days: "Sun–Thu, 9am–2pm", fee: "Free" },
+      { name: "Dr. Ashraful Islam", specialty: "Gynae & Obstetrics", chamber: "UHC Dimla, Maternity Wing", days: "Mon, Wed, 10am–1pm", fee: "Free" },
+      { name: "Dr. Sumon Kumar Roy", specialty: "Pediatrics (Child)", chamber: "UHC Dimla, Child Corner", days: "Sun, Tue, Thu, 10am–1pm", fee: "Free" },
+      { name: "Dr. Nazmul Hasan", specialty: "Dental Surgery", chamber: "UHC Dimla, Dental Unit", days: "Sun, Wed, 9am–1pm", fee: "৳10 ticket" },
+      { name: "Dr. Rashedul Haque", specialty: "Surgery (Consultant)", chamber: "UHC Dimla, OT block", days: "Tue, Thu, 10am–1pm", fee: "Free" },
+      { name: "Dr. Tahmina Yasmin", specialty: "Anaesthesia", chamber: "UHC Dimla, OT block", days: "On-call", fee: "Free" },
+      { name: "Dr. Mizanur Rahman", specialty: "Emergency Medical Officer (EMO)", chamber: "UHC Dimla, Emergency", days: "24/7 rotation", fee: "Free" },
+    ],
+  },
   { name: "Jaldhaka Upazila Health Complex", city: "Nilphamari · Jaldhaka", type: "Public", phone: "+88055622037", specialties: ["General","Outpatient"], rating: 3.7, consult: "Free" },
   { name: "Kishoreganj Upazila Health Complex", city: "Nilphamari · Kishoreganj", type: "Public", phone: "+88055622038", specialties: ["General","Outpatient"], rating: 3.7, consult: "Free" },
   // Dhaka Uposhohor / extra
@@ -63,11 +80,23 @@ function HospitalsPage() {
 
   const list = useMemo(() => {
     const qq = q.trim().toLowerCase();
-    return HOSPITALS.filter(h =>
+    const filtered = HOSPITALS.filter(h =>
       (filter === "All" || h.type === filter) &&
       (!qq || h.name.toLowerCase().includes(qq) || (h.nameBn ?? "").includes(qq) || h.city.toLowerCase().includes(qq) ||
-        h.specialties.some(s => s.toLowerCase().includes(qq)))
+        h.specialties.some(s => s.toLowerCase().includes(qq)) ||
+        (h.doctors ?? []).some(d => d.name.toLowerCase().includes(qq) || d.specialty.toLowerCase().includes(qq)))
     );
+    // Prioritise Dimla / Nilphamari when user searches dimla, nilphamari, ডিমলা
+    const priorityTerms = ["dimla","ডিমলা","nilphamari","নীলফামারী"];
+    const isPriority = priorityTerms.some(t => qq.includes(t));
+    return filtered.sort((a, b) => {
+      if (isPriority) {
+        const ap = a.city.toLowerCase().includes("dimla") ? 0 : a.city.toLowerCase().includes("nilphamari") ? 1 : 2;
+        const bp = b.city.toLowerCase().includes("dimla") ? 0 : b.city.toLowerCase().includes("nilphamari") ? 1 : 2;
+        if (ap !== bp) return ap - bp;
+      }
+      return b.rating - a.rating;
+    });
   }, [q, filter]);
 
   return (
@@ -113,6 +142,25 @@ function HospitalsPage() {
               <a href={`tel:${h.phone}`} className="square-btn gradient-bg text-black flex-1 gap-1"><Phone className="size-4"/>{t("call")}</a>
               <a target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + " " + h.city)}`} className="square-btn glass flex-1 gap-1"><MapPin className="size-4"/>{t("directions")}</a>
             </div>
+            {h.doctors && h.doctors.length > 0 && (
+              <details className="mt-2 group">
+                <summary className="cursor-pointer text-xs font-semibold text-primary flex items-center gap-1"><UserRound className="size-3"/>Doctors ({h.doctors.length})</summary>
+                <ul className="mt-2 space-y-2 text-xs">
+                  {h.doctors.map(d => (
+                    <li key={d.name} className="rounded-lg bg-white/5 p-2">
+                      <div className="font-medium">{d.name}</div>
+                      <div className="text-muted-foreground">{d.specialty}</div>
+                      {d.chamber && <div className="text-[11px] text-muted-foreground">📍 {d.chamber}</div>}
+                      {d.days && <div className="text-[11px] text-muted-foreground">🕒 {d.days}</div>}
+                      <div className="flex items-center justify-between mt-1">
+                        <span className="text-[11px] text-primary">Fee: {d.fee ?? "—"}</span>
+                        {d.phone && <a href={`tel:${d.phone}`} className="text-[11px] underline">Call</a>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </GlassCard>
         ))}
         {list.length === 0 && <div className="text-sm text-muted-foreground col-span-full text-center py-8">No hospitals match your search.</div>}
