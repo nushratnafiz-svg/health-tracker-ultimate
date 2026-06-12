@@ -3,6 +3,7 @@ import {
   LayoutDashboard, HeartPulse, Apple, Moon, Sparkles, Brain, Target,
   CalendarDays, TrendingUp, Phone, Settings as SettingsIcon, LogOut, Menu, X, Gamepad2,
   Radio, Layers, Sun, MoonStar, Hospital, Stethoscope, Languages, Pill,
+  TestTube, AlertTriangle, Bug, Newspaper, MessageCircle,
 } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "./Logo";
@@ -19,6 +20,10 @@ const NAV = [
   { to: "/modes", key: "modes", icon: Layers },
   { to: "/diagnose", key: "diagnose", icon: Stethoscope },
   { to: "/hospitals", key: "hospitals", icon: Hospital },
+  { to: "/diagnostics", key: "diagnostics", icon: TestTube },
+  { to: "/disasters", key: "disasters", icon: AlertTriangle },
+  { to: "/virus", key: "virus", icon: Bug },
+  { to: "/articles", key: "articles", icon: Newspaper },
   { to: "/medicines", key: "medicines", icon: Pill },
   { to: "/sensors", key: "sensors", icon: Radio },
   { to: "/health", key: "health", icon: HeartPulse },
@@ -133,7 +138,35 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
       <AICoach />
       <BackgroundTrackerPill />
+      <HelplineButton />
     </div>
+  );
+}
+
+function HelplineButton() {
+  const [open, setOpen] = useState(false);
+  const num = "+8801605203987";
+  return (
+    <>
+      <button onClick={()=>setOpen(true)} title="Helpline" className="fixed bottom-4 left-4 z-30 size-14 rounded-2xl gradient-bg text-black shadow-lg flex items-center justify-center hover:scale-105 transition">
+        <Phone className="size-6"/>
+      </button>
+      {open && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onClick={()=>setOpen(false)}>
+          <div className="glass rounded-2xl p-5 max-w-sm w-full" onClick={(e)=>e.stopPropagation()}>
+            <h3 className="font-bold text-lg mb-1">24/7 Helpline</h3>
+            <p className="text-sm text-muted-foreground mb-3">Call or message us anytime for health support.</p>
+            <div className="text-2xl font-mono text-primary mb-4">01605-203987</div>
+            <div className="grid grid-cols-3 gap-2">
+              <a href={`tel:${num}`} className="square-btn gradient-bg text-black gap-1"><Phone className="size-4"/>Call</a>
+              <a href={`sms:${num}`} className="square-btn glass gap-1"><MessageCircle className="size-4"/>SMS</a>
+              <a href={`https://wa.me/${num.replace(/\D/g,"")}`} target="_blank" rel="noreferrer" className="square-btn glass gap-1 bg-emerald-500/20"><MessageCircle className="size-4"/>WhatsApp</a>
+            </div>
+            <button onClick={()=>setOpen(false)} className="mt-3 w-full text-xs text-muted-foreground">Close</button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
