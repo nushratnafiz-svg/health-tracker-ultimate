@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { GlassCard } from "@/components/GlassCard";
-import { Virus, Phone, MessageCircle, Search, ShieldAlert, Activity, Pill, Hospital } from "lucide-react";
+import { Bug as Virus, Phone, MessageCircle, Search, ShieldAlert, Activity, Pill, Hospital } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/virus")({
   head: () => ({ meta: [{ title: "Virus Tracker — Health Tracer" }] }),
