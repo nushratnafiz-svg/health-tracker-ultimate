@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiDiagnoseRouteImport } from './routes/api/diagnose'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AuthenticatedVirusRouteImport } from './routes/_authenticated/virus'
 import { Route as AuthenticatedStudyRouteImport } from './routes/_authenticated/study'
 import { Route as AuthenticatedSleepRouteImport } from './routes/_authenticated/sleep'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
@@ -57,6 +58,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedVirusRoute = AuthenticatedVirusRouteImport.update({
+  id: '/virus',
+  path: '/virus',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedStudyRoute = AuthenticatedStudyRouteImport.update({
   id: '/study',
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/sleep': typeof AuthenticatedSleepRoute
   '/study': typeof AuthenticatedStudyRoute
+  '/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
 }
@@ -202,6 +209,7 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/sleep': typeof AuthenticatedSleepRoute
   '/study': typeof AuthenticatedStudyRoute
+  '/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
 }
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/sleep': typeof AuthenticatedSleepRoute
   '/_authenticated/study': typeof AuthenticatedStudyRoute
+  '/_authenticated/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
 }
@@ -256,6 +265,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sleep'
     | '/study'
+    | '/virus'
     | '/api/chat'
     | '/api/diagnose'
   fileRoutesByTo: FileRoutesByTo
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sleep'
     | '/study'
+    | '/virus'
     | '/api/chat'
     | '/api/diagnose'
   id:
@@ -307,6 +318,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings'
     | '/_authenticated/sleep'
     | '/_authenticated/study'
+    | '/_authenticated/virus'
     | '/api/chat'
     | '/api/diagnose'
   fileRoutesById: FileRoutesById
@@ -355,6 +367,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/chat'
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/virus': {
+      id: '/_authenticated/virus'
+      path: '/virus'
+      fullPath: '/virus'
+      preLoaderRoute: typeof AuthenticatedVirusRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/study': {
       id: '/_authenticated/study'
@@ -512,6 +531,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedSleepRoute: typeof AuthenticatedSleepRoute
   AuthenticatedStudyRoute: typeof AuthenticatedStudyRoute
+  AuthenticatedVirusRoute: typeof AuthenticatedVirusRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -534,6 +554,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedSleepRoute: AuthenticatedSleepRoute,
   AuthenticatedStudyRoute: AuthenticatedStudyRoute,
+  AuthenticatedVirusRoute: AuthenticatedVirusRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
