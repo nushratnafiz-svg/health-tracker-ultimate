@@ -19,6 +19,7 @@ import { Route as AuthenticatedStudyRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedSleepRouteImport } from './routes/_authenticated/sleep'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedSensorsRouteImport } from './routes/_authenticated/sensors'
+import { Route as AuthenticatedPharmaciesRouteImport } from './routes/_authenticated/pharmacies'
 import { Route as AuthenticatedNutritionRouteImport } from './routes/_authenticated/nutrition'
 import { Route as AuthenticatedModesRouteImport } from './routes/_authenticated/modes'
 import { Route as AuthenticatedMindRouteImport } from './routes/_authenticated/mind'
@@ -84,6 +85,11 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
 const AuthenticatedSensorsRoute = AuthenticatedSensorsRouteImport.update({
   id: '/sensors',
   path: '/sensors',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPharmaciesRoute = AuthenticatedPharmaciesRouteImport.update({
+  id: '/pharmacies',
+  path: '/pharmacies',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedNutritionRoute = AuthenticatedNutritionRouteImport.update({
@@ -193,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/mind': typeof AuthenticatedMindRoute
   '/modes': typeof AuthenticatedModesRoute
   '/nutrition': typeof AuthenticatedNutritionRoute
+  '/pharmacies': typeof AuthenticatedPharmaciesRoute
   '/sensors': typeof AuthenticatedSensorsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/sleep': typeof AuthenticatedSleepRoute
@@ -221,6 +228,7 @@ export interface FileRoutesByTo {
   '/mind': typeof AuthenticatedMindRoute
   '/modes': typeof AuthenticatedModesRoute
   '/nutrition': typeof AuthenticatedNutritionRoute
+  '/pharmacies': typeof AuthenticatedPharmaciesRoute
   '/sensors': typeof AuthenticatedSensorsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/sleep': typeof AuthenticatedSleepRoute
@@ -251,6 +259,7 @@ export interface FileRoutesById {
   '/_authenticated/mind': typeof AuthenticatedMindRoute
   '/_authenticated/modes': typeof AuthenticatedModesRoute
   '/_authenticated/nutrition': typeof AuthenticatedNutritionRoute
+  '/_authenticated/pharmacies': typeof AuthenticatedPharmaciesRoute
   '/_authenticated/sensors': typeof AuthenticatedSensorsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/sleep': typeof AuthenticatedSleepRoute
@@ -281,6 +290,7 @@ export interface FileRouteTypes {
     | '/mind'
     | '/modes'
     | '/nutrition'
+    | '/pharmacies'
     | '/sensors'
     | '/settings'
     | '/sleep'
@@ -309,6 +319,7 @@ export interface FileRouteTypes {
     | '/mind'
     | '/modes'
     | '/nutrition'
+    | '/pharmacies'
     | '/sensors'
     | '/settings'
     | '/sleep'
@@ -338,6 +349,7 @@ export interface FileRouteTypes {
     | '/_authenticated/mind'
     | '/_authenticated/modes'
     | '/_authenticated/nutrition'
+    | '/_authenticated/pharmacies'
     | '/_authenticated/sensors'
     | '/_authenticated/settings'
     | '/_authenticated/sleep'
@@ -425,6 +437,13 @@ declare module '@tanstack/react-router' {
       path: '/sensors'
       fullPath: '/sensors'
       preLoaderRoute: typeof AuthenticatedSensorsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pharmacies': {
+      id: '/_authenticated/pharmacies'
+      path: '/pharmacies'
+      fullPath: '/pharmacies'
+      preLoaderRoute: typeof AuthenticatedPharmaciesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/nutrition': {
@@ -567,6 +586,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedMindRoute: typeof AuthenticatedMindRoute
   AuthenticatedModesRoute: typeof AuthenticatedModesRoute
   AuthenticatedNutritionRoute: typeof AuthenticatedNutritionRoute
+  AuthenticatedPharmaciesRoute: typeof AuthenticatedPharmaciesRoute
   AuthenticatedSensorsRoute: typeof AuthenticatedSensorsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedSleepRoute: typeof AuthenticatedSleepRoute
@@ -592,6 +612,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedMindRoute: AuthenticatedMindRoute,
   AuthenticatedModesRoute: AuthenticatedModesRoute,
   AuthenticatedNutritionRoute: AuthenticatedNutritionRoute,
+  AuthenticatedPharmaciesRoute: AuthenticatedPharmaciesRoute,
   AuthenticatedSensorsRoute: AuthenticatedSensorsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedSleepRoute: AuthenticatedSleepRoute,
@@ -612,3 +633,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
