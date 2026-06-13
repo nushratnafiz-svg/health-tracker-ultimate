@@ -158,7 +158,7 @@ function RegisterForm({ uid, existing, onDone }: { uid: string; existing: any; o
         name: f.name, role: f.role, city: f.city, area: f.area, phone: f.phone,
         hourly_rate: Number(f.hourly_rate), experience_years: Number(f.experience_years),
         bio: f.bio, available: f.available,
-        languages: f.languages.split(",").map(s=>s.trim()).filter(Boolean),
+        languages: f.languages.split(",").map((s: string) => s.trim()).filter(Boolean),
       };
       if (existing) {
         const { error } = await supabase.from("caretakers").update(payload).eq("id", existing.id);

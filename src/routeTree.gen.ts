@@ -33,6 +33,7 @@ import { Route as AuthenticatedDisastersRouteImport } from './routes/_authentica
 import { Route as AuthenticatedDiagnosticsRouteImport } from './routes/_authenticated/diagnostics'
 import { Route as AuthenticatedDiagnoseRouteImport } from './routes/_authenticated/diagnose'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedCaretakersRouteImport } from './routes/_authenticated/caretakers'
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedArticlesRouteImport } from './routes/_authenticated/articles'
 
@@ -156,6 +157,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCaretakersRoute = AuthenticatedCaretakersRouteImport.update({
+  id: '/caretakers',
+  path: '/caretakers',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedCalendarRoute = AuthenticatedCalendarRouteImport.update({
   id: '/calendar',
   path: '/calendar',
@@ -172,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/articles': typeof AuthenticatedArticlesRoute
   '/calendar': typeof AuthenticatedCalendarRoute
+  '/caretakers': typeof AuthenticatedCaretakersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/diagnose': typeof AuthenticatedDiagnoseRoute
   '/diagnostics': typeof AuthenticatedDiagnosticsRoute
@@ -199,6 +206,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/articles': typeof AuthenticatedArticlesRoute
   '/calendar': typeof AuthenticatedCalendarRoute
+  '/caretakers': typeof AuthenticatedCaretakersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/diagnose': typeof AuthenticatedDiagnoseRoute
   '/diagnostics': typeof AuthenticatedDiagnosticsRoute
@@ -228,6 +236,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/articles': typeof AuthenticatedArticlesRoute
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
+  '/_authenticated/caretakers': typeof AuthenticatedCaretakersRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/diagnose': typeof AuthenticatedDiagnoseRoute
   '/_authenticated/diagnostics': typeof AuthenticatedDiagnosticsRoute
@@ -257,6 +266,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/articles'
     | '/calendar'
+    | '/caretakers'
     | '/dashboard'
     | '/diagnose'
     | '/diagnostics'
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/articles'
     | '/calendar'
+    | '/caretakers'
     | '/dashboard'
     | '/diagnose'
     | '/diagnostics'
@@ -312,6 +323,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/articles'
     | '/_authenticated/calendar'
+    | '/_authenticated/caretakers'
     | '/_authenticated/dashboard'
     | '/_authenticated/diagnose'
     | '/_authenticated/diagnostics'
@@ -513,6 +525,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/caretakers': {
+      id: '/_authenticated/caretakers'
+      path: '/caretakers'
+      fullPath: '/caretakers'
+      preLoaderRoute: typeof AuthenticatedCaretakersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/calendar': {
       id: '/_authenticated/calendar'
       path: '/calendar'
@@ -533,6 +552,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedArticlesRoute: typeof AuthenticatedArticlesRoute
   AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
+  AuthenticatedCaretakersRoute: typeof AuthenticatedCaretakersRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDiagnoseRoute: typeof AuthenticatedDiagnoseRoute
   AuthenticatedDiagnosticsRoute: typeof AuthenticatedDiagnosticsRoute
@@ -557,6 +577,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedArticlesRoute: AuthenticatedArticlesRoute,
   AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
+  AuthenticatedCaretakersRoute: AuthenticatedCaretakersRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDiagnoseRoute: AuthenticatedDiagnoseRoute,
   AuthenticatedDiagnosticsRoute: AuthenticatedDiagnosticsRoute,
