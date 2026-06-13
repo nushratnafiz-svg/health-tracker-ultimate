@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiRecipesRouteImport } from './routes/api/recipes'
 import { Route as ApiDiagnoseRouteImport } from './routes/api/diagnose'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedVirusRouteImport } from './routes/_authenticated/virus'
@@ -19,6 +20,7 @@ import { Route as AuthenticatedStudyRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedSleepRouteImport } from './routes/_authenticated/sleep'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedSensorsRouteImport } from './routes/_authenticated/sensors'
+import { Route as AuthenticatedPharmaciesRouteImport } from './routes/_authenticated/pharmacies'
 import { Route as AuthenticatedNutritionRouteImport } from './routes/_authenticated/nutrition'
 import { Route as AuthenticatedModesRouteImport } from './routes/_authenticated/modes'
 import { Route as AuthenticatedMindRouteImport } from './routes/_authenticated/mind'
@@ -33,6 +35,7 @@ import { Route as AuthenticatedDisastersRouteImport } from './routes/_authentica
 import { Route as AuthenticatedDiagnosticsRouteImport } from './routes/_authenticated/diagnostics'
 import { Route as AuthenticatedDiagnoseRouteImport } from './routes/_authenticated/diagnose'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedCaretakersRouteImport } from './routes/_authenticated/caretakers'
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedArticlesRouteImport } from './routes/_authenticated/articles'
 
@@ -48,6 +51,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRecipesRoute = ApiRecipesRouteImport.update({
+  id: '/api/recipes',
+  path: '/api/recipes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiDiagnoseRoute = ApiDiagnoseRouteImport.update({
@@ -83,6 +91,11 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
 const AuthenticatedSensorsRoute = AuthenticatedSensorsRouteImport.update({
   id: '/sensors',
   path: '/sensors',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPharmaciesRoute = AuthenticatedPharmaciesRouteImport.update({
+  id: '/pharmacies',
+  path: '/pharmacies',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedNutritionRoute = AuthenticatedNutritionRouteImport.update({
@@ -156,6 +169,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCaretakersRoute = AuthenticatedCaretakersRouteImport.update({
+  id: '/caretakers',
+  path: '/caretakers',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedCalendarRoute = AuthenticatedCalendarRouteImport.update({
   id: '/calendar',
   path: '/calendar',
@@ -172,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/articles': typeof AuthenticatedArticlesRoute
   '/calendar': typeof AuthenticatedCalendarRoute
+  '/caretakers': typeof AuthenticatedCaretakersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/diagnose': typeof AuthenticatedDiagnoseRoute
   '/diagnostics': typeof AuthenticatedDiagnosticsRoute
@@ -186,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/mind': typeof AuthenticatedMindRoute
   '/modes': typeof AuthenticatedModesRoute
   '/nutrition': typeof AuthenticatedNutritionRoute
+  '/pharmacies': typeof AuthenticatedPharmaciesRoute
   '/sensors': typeof AuthenticatedSensorsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/sleep': typeof AuthenticatedSleepRoute
@@ -193,12 +213,14 @@ export interface FileRoutesByFullPath {
   '/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
+  '/api/recipes': typeof ApiRecipesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/articles': typeof AuthenticatedArticlesRoute
   '/calendar': typeof AuthenticatedCalendarRoute
+  '/caretakers': typeof AuthenticatedCaretakersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/diagnose': typeof AuthenticatedDiagnoseRoute
   '/diagnostics': typeof AuthenticatedDiagnosticsRoute
@@ -213,6 +235,7 @@ export interface FileRoutesByTo {
   '/mind': typeof AuthenticatedMindRoute
   '/modes': typeof AuthenticatedModesRoute
   '/nutrition': typeof AuthenticatedNutritionRoute
+  '/pharmacies': typeof AuthenticatedPharmaciesRoute
   '/sensors': typeof AuthenticatedSensorsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/sleep': typeof AuthenticatedSleepRoute
@@ -220,6 +243,7 @@ export interface FileRoutesByTo {
   '/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
+  '/api/recipes': typeof ApiRecipesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -228,6 +252,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/articles': typeof AuthenticatedArticlesRoute
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
+  '/_authenticated/caretakers': typeof AuthenticatedCaretakersRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/diagnose': typeof AuthenticatedDiagnoseRoute
   '/_authenticated/diagnostics': typeof AuthenticatedDiagnosticsRoute
@@ -242,6 +267,7 @@ export interface FileRoutesById {
   '/_authenticated/mind': typeof AuthenticatedMindRoute
   '/_authenticated/modes': typeof AuthenticatedModesRoute
   '/_authenticated/nutrition': typeof AuthenticatedNutritionRoute
+  '/_authenticated/pharmacies': typeof AuthenticatedPharmaciesRoute
   '/_authenticated/sensors': typeof AuthenticatedSensorsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/sleep': typeof AuthenticatedSleepRoute
@@ -249,6 +275,7 @@ export interface FileRoutesById {
   '/_authenticated/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
+  '/api/recipes': typeof ApiRecipesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -257,6 +284,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/articles'
     | '/calendar'
+    | '/caretakers'
     | '/dashboard'
     | '/diagnose'
     | '/diagnostics'
@@ -271,6 +299,7 @@ export interface FileRouteTypes {
     | '/mind'
     | '/modes'
     | '/nutrition'
+    | '/pharmacies'
     | '/sensors'
     | '/settings'
     | '/sleep'
@@ -278,12 +307,14 @@ export interface FileRouteTypes {
     | '/virus'
     | '/api/chat'
     | '/api/diagnose'
+    | '/api/recipes'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/articles'
     | '/calendar'
+    | '/caretakers'
     | '/dashboard'
     | '/diagnose'
     | '/diagnostics'
@@ -298,6 +329,7 @@ export interface FileRouteTypes {
     | '/mind'
     | '/modes'
     | '/nutrition'
+    | '/pharmacies'
     | '/sensors'
     | '/settings'
     | '/sleep'
@@ -305,6 +337,7 @@ export interface FileRouteTypes {
     | '/virus'
     | '/api/chat'
     | '/api/diagnose'
+    | '/api/recipes'
   id:
     | '__root__'
     | '/'
@@ -312,6 +345,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/articles'
     | '/_authenticated/calendar'
+    | '/_authenticated/caretakers'
     | '/_authenticated/dashboard'
     | '/_authenticated/diagnose'
     | '/_authenticated/diagnostics'
@@ -326,6 +360,7 @@ export interface FileRouteTypes {
     | '/_authenticated/mind'
     | '/_authenticated/modes'
     | '/_authenticated/nutrition'
+    | '/_authenticated/pharmacies'
     | '/_authenticated/sensors'
     | '/_authenticated/settings'
     | '/_authenticated/sleep'
@@ -333,6 +368,7 @@ export interface FileRouteTypes {
     | '/_authenticated/virus'
     | '/api/chat'
     | '/api/diagnose'
+    | '/api/recipes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -341,6 +377,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiDiagnoseRoute: typeof ApiDiagnoseRoute
+  ApiRecipesRoute: typeof ApiRecipesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -364,6 +401,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/recipes': {
+      id: '/api/recipes'
+      path: '/api/recipes'
+      fullPath: '/api/recipes'
+      preLoaderRoute: typeof ApiRecipesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/diagnose': {
@@ -413,6 +457,13 @@ declare module '@tanstack/react-router' {
       path: '/sensors'
       fullPath: '/sensors'
       preLoaderRoute: typeof AuthenticatedSensorsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pharmacies': {
+      id: '/_authenticated/pharmacies'
+      path: '/pharmacies'
+      fullPath: '/pharmacies'
+      preLoaderRoute: typeof AuthenticatedPharmaciesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/nutrition': {
@@ -513,6 +564,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/caretakers': {
+      id: '/_authenticated/caretakers'
+      path: '/caretakers'
+      fullPath: '/caretakers'
+      preLoaderRoute: typeof AuthenticatedCaretakersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/calendar': {
       id: '/_authenticated/calendar'
       path: '/calendar'
@@ -533,6 +591,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedArticlesRoute: typeof AuthenticatedArticlesRoute
   AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
+  AuthenticatedCaretakersRoute: typeof AuthenticatedCaretakersRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDiagnoseRoute: typeof AuthenticatedDiagnoseRoute
   AuthenticatedDiagnosticsRoute: typeof AuthenticatedDiagnosticsRoute
@@ -547,6 +606,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedMindRoute: typeof AuthenticatedMindRoute
   AuthenticatedModesRoute: typeof AuthenticatedModesRoute
   AuthenticatedNutritionRoute: typeof AuthenticatedNutritionRoute
+  AuthenticatedPharmaciesRoute: typeof AuthenticatedPharmaciesRoute
   AuthenticatedSensorsRoute: typeof AuthenticatedSensorsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedSleepRoute: typeof AuthenticatedSleepRoute
@@ -557,6 +617,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedArticlesRoute: AuthenticatedArticlesRoute,
   AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
+  AuthenticatedCaretakersRoute: AuthenticatedCaretakersRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDiagnoseRoute: AuthenticatedDiagnoseRoute,
   AuthenticatedDiagnosticsRoute: AuthenticatedDiagnosticsRoute,
@@ -571,6 +632,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedMindRoute: AuthenticatedMindRoute,
   AuthenticatedModesRoute: AuthenticatedModesRoute,
   AuthenticatedNutritionRoute: AuthenticatedNutritionRoute,
+  AuthenticatedPharmaciesRoute: AuthenticatedPharmaciesRoute,
   AuthenticatedSensorsRoute: AuthenticatedSensorsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedSleepRoute: AuthenticatedSleepRoute,
@@ -587,17 +649,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ApiChatRoute: ApiChatRoute,
   ApiDiagnoseRoute: ApiDiagnoseRoute,
+  ApiRecipesRoute: ApiRecipesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { GlassCard } from "@/components/GlassCard";
 import { motion } from "framer-motion";
-import { Activity, Droplet, Flame, Moon, HeartPulse, Apple, Sparkles, Brain, Smile, ArrowRight, Download, Stethoscope, Layers } from "lucide-react";
+import { Activity, Droplet, Flame, Moon, HeartPulse, Apple, Sparkles, Brain, Smile, ArrowRight, Download, Stethoscope, Layers, Users, Pill, Store, Hospital, TestTube, ChefHat } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "Dashboard — Health Tracer" }] }),
@@ -98,6 +98,15 @@ function Dashboard() {
         <QuickLink to="/diagnose" icon={Stethoscope} label="Scan injury / symptoms" />
         <QuickLink to="/modes" icon={Layers} label="Modes & soundscapes" />
         <QuickLink to="/mind" icon={Smile} label="Mind games & calm" />
+      </div>
+
+      <div className="grid sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <QuickLink to="/caretakers" icon={Users} label="Book caretaker" />
+        <QuickLink to="/pharmacies" icon={Store} label="Pharmacies" />
+        <QuickLink to="/medicines" icon={Pill} label="Medicines" />
+        <QuickLink to="/hospitals" icon={Hospital} label="Hospitals" />
+        <QuickLink to="/diagnostics" icon={TestTube} label="Lab tests" />
+        <QuickLink to="/nutrition" icon={ChefHat} label="Recipe scanner" />
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
