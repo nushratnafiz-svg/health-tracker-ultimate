@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiRecipesRouteImport } from './routes/api/recipes'
 import { Route as ApiDiagnoseRouteImport } from './routes/api/diagnose'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedVirusRouteImport } from './routes/_authenticated/virus'
@@ -50,6 +51,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRecipesRoute = ApiRecipesRouteImport.update({
+  id: '/api/recipes',
+  path: '/api/recipes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiDiagnoseRoute = ApiDiagnoseRouteImport.update({
@@ -207,6 +213,7 @@ export interface FileRoutesByFullPath {
   '/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
+  '/api/recipes': typeof ApiRecipesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -236,6 +243,7 @@ export interface FileRoutesByTo {
   '/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
+  '/api/recipes': typeof ApiRecipesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -267,6 +275,7 @@ export interface FileRoutesById {
   '/_authenticated/virus': typeof AuthenticatedVirusRoute
   '/api/chat': typeof ApiChatRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
+  '/api/recipes': typeof ApiRecipesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -298,6 +307,7 @@ export interface FileRouteTypes {
     | '/virus'
     | '/api/chat'
     | '/api/diagnose'
+    | '/api/recipes'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -327,6 +337,7 @@ export interface FileRouteTypes {
     | '/virus'
     | '/api/chat'
     | '/api/diagnose'
+    | '/api/recipes'
   id:
     | '__root__'
     | '/'
@@ -357,6 +368,7 @@ export interface FileRouteTypes {
     | '/_authenticated/virus'
     | '/api/chat'
     | '/api/diagnose'
+    | '/api/recipes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -365,6 +377,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiDiagnoseRoute: typeof ApiDiagnoseRoute
+  ApiRecipesRoute: typeof ApiRecipesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -388,6 +401,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/recipes': {
+      id: '/api/recipes'
+      path: '/api/recipes'
+      fullPath: '/api/recipes'
+      preLoaderRoute: typeof ApiRecipesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/diagnose': {
@@ -629,6 +649,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ApiChatRoute: ApiChatRoute,
   ApiDiagnoseRoute: ApiDiagnoseRoute,
+  ApiRecipesRoute: ApiRecipesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
