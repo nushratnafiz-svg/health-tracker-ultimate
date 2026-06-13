@@ -3,7 +3,7 @@ import {
   LayoutDashboard, HeartPulse, Apple, Moon, Sparkles, Brain, Target,
   CalendarDays, TrendingUp, Phone, Settings as SettingsIcon, LogOut, Menu, X, Gamepad2,
   Radio, Layers, Sun, MoonStar, Hospital, Stethoscope, Languages, Pill,
-  TestTube, AlertTriangle, Bug, Newspaper, MessageCircle,
+  TestTube, AlertTriangle, Bug, Newspaper, MessageCircle, Users, Store,
 } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "./Logo";
@@ -20,16 +20,18 @@ const NAV = [
   { to: "/modes", key: "modes", icon: Layers },
   { to: "/diagnose", key: "diagnose", icon: Stethoscope },
   { to: "/hospitals", key: "hospitals", icon: Hospital },
+  { to: "/caretakers", key: "caretakers", icon: Users },
   { to: "/diagnostics", key: "diagnostics", icon: TestTube },
   { to: "/disasters", key: "disasters", icon: AlertTriangle },
   { to: "/virus", key: "virus", icon: Bug },
   { to: "/articles", key: "articles", icon: Newspaper },
   { to: "/medicines", key: "medicines", icon: Pill },
+  { to: "/pharmacies", key: "pharmacies", icon: Store },
   { to: "/sensors", key: "sensors", icon: Radio },
   { to: "/health", key: "health", icon: HeartPulse },
   { to: "/nutrition", key: "nutrition", icon: Apple },
   { to: "/sleep", key: "sleep", icon: Moon },
-  { to: "/islamic", key: "islamic", icon: Sparkles },
+  { to: "/islamic", key: "religion", icon: Sparkles },
   { to: "/study", key: "study", icon: Brain },
   { to: "/mind", key: "mind", icon: Gamepad2 },
   { to: "/goals", key: "goals", icon: Target },
