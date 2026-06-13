@@ -1,0 +1,1 @@
+revoke execute on function public.recalc_caretaker_rating() from public, anon, authenticated;
