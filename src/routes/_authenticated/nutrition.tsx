@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Droplet, Plus, Search } from "lucide-react";
 import { LineChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useI18n } from "@/lib/i18n";
+import { RecipeScanner } from "@/components/RecipeScanner";
 
 const FOOD_DB: { name: string; kcal: number; p: number; c: number; f: number }[] = [
   { name: "Rice (1 cup, cooked)", kcal: 206, p: 4, c: 45, f: 0.4 },
@@ -153,6 +154,8 @@ function NutritionPage() {
           <button onClick={()=>addMeal.mutate()} disabled={!meal.name||!meal.calories} className="gradient-bg text-black font-semibold rounded-xl px-3 py-2 text-sm inline-flex items-center justify-center gap-1"><Plus className="size-4"/> Add</button>
         </div>
       </GlassCard>
+
+      <RecipeScanner />
 
       <GlassCard className="p-5">
         <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
