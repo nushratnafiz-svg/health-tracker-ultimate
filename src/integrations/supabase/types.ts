@@ -38,6 +38,145 @@ export type Database = {
         }
         Relationships: []
       }
+      caretaker_bookings: {
+        Row: {
+          caretaker_id: string
+          client_id: string
+          created_at: string
+          hours: number
+          id: string
+          notes: string | null
+          start_at: string
+          status: string
+        }
+        Insert: {
+          caretaker_id: string
+          client_id: string
+          created_at?: string
+          hours?: number
+          id?: string
+          notes?: string | null
+          start_at: string
+          status?: string
+        }
+        Update: {
+          caretaker_id?: string
+          client_id?: string
+          created_at?: string
+          hours?: number
+          id?: string
+          notes?: string | null
+          start_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "caretaker_bookings_caretaker_id_fkey"
+            columns: ["caretaker_id"]
+            isOneToOne: false
+            referencedRelation: "caretakers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      caretaker_reviews: {
+        Row: {
+          caretaker_id: string
+          client_id: string
+          comment: string | null
+          created_at: string
+          id: string
+          rating: number
+        }
+        Insert: {
+          caretaker_id: string
+          client_id: string
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating: number
+        }
+        Update: {
+          caretaker_id?: string
+          client_id?: string
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "caretaker_reviews_caretaker_id_fkey"
+            columns: ["caretaker_id"]
+            isOneToOne: false
+            referencedRelation: "caretakers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      caretakers: {
+        Row: {
+          area: string | null
+          available: boolean
+          bad_reports: number
+          bio: string | null
+          city: string
+          created_at: string
+          experience_years: number | null
+          hourly_rate: number
+          id: string
+          languages: string[] | null
+          name: string
+          phone: string
+          photo_url: string | null
+          rating_avg: number
+          rating_count: number
+          role: string
+          suspended: boolean
+          user_id: string | null
+        }
+        Insert: {
+          area?: string | null
+          available?: boolean
+          bad_reports?: number
+          bio?: string | null
+          city: string
+          created_at?: string
+          experience_years?: number | null
+          hourly_rate?: number
+          id?: string
+          languages?: string[] | null
+          name: string
+          phone: string
+          photo_url?: string | null
+          rating_avg?: number
+          rating_count?: number
+          role: string
+          suspended?: boolean
+          user_id?: string | null
+        }
+        Update: {
+          area?: string | null
+          available?: boolean
+          bad_reports?: number
+          bio?: string | null
+          city?: string
+          created_at?: string
+          experience_years?: number | null
+          hourly_rate?: number
+          id?: string
+          languages?: string[] | null
+          name?: string
+          phone?: string
+          photo_url?: string | null
+          rating_avg?: number
+          rating_count?: number
+          role?: string
+          suspended?: boolean
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       dashboard_layout: {
         Row: {
           updated_at: string
