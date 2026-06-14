@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { GlassCard } from "@/components/GlassCard";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { SKINS, useTheme } from "@/lib/theme";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({ meta: [{ title: "Settings — Health Tracer" }] }),
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/_authenticated/settings")({
 
 function SettingsPage() {
   const { user } = useAuth(); const uid = user!.id; const qc = useQueryClient();
+  const { skin, setSkin, density, setDensity, theme, toggle } = useTheme();
   const profile = useQuery({ queryKey:["profile",uid], queryFn: async () => (await supabase.from("profiles").select("*").eq("id",uid).maybeSingle()).data });
   const [form, setForm] = useState<any>({});
   useEffect(()=>{ if (profile.data) setForm(profile.data); }, [profile.data]);
@@ -31,6 +33,28 @@ function SettingsPage() {
   return (
     <div className="space-y-6 max-w-3xl">
       <h1 className="font-display text-3xl font-bold">Settings</h1>
+      <GlassCard className="p-5 space-y-4">
+        <h3 className="font-semibold">Appearance</h3>
+        <div>
+          <div className="text-xs text-muted-foreground mb-2">Color skin</div>
+          <div className="flex flex-wrap gap-2">
+            {SKINS.map(s => (
+              <button key={s.id} onClick={()=>setSkin(s.id)} className={`flex items-center gap-2 rounded-xl px-3 py-2 text-xs glass ${skin===s.id?"ring-glow":""}`}>
+                <span className="size-5 rounded-full" style={{ background: s.swatch }} />
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button onClick={()=>setDensity(density==="minimal"?"comfy":"minimal")} className={`rounded-xl px-3 py-2 text-xs glass ${density==="minimal"?"ring-glow":""}`}>
+            {density==="minimal"?"Minimalist: ON":"Minimalist: OFF"}
+          </button>
+          <button onClick={toggle} className="rounded-xl px-3 py-2 text-xs glass">
+            Theme: {theme==="dark"?"Dark":"Light"}
+          </button>
+        </div>
+      </GlassCard>
       <GlassCard className="p-5 space-y-3">
         <h3 className="font-semibold">Profile</h3>
         <div className="grid sm:grid-cols-2 gap-3 text-sm">
