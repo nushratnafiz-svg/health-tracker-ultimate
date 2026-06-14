@@ -129,6 +129,49 @@
   --neon-green: oklch(0.85 0.2 155);
 }
 
+/* ===== Color skins. Apply on <html data-skin="..."> ===== */
+:root[data-skin="ocean"].dark {
+  --primary: oklch(0.78 0.16 230); --ring: oklch(0.78 0.16 230);
+  --accent: oklch(0.82 0.14 210); --neon-blue: oklch(0.82 0.16 230); --neon-green: oklch(0.85 0.14 200);
+}
+:root[data-skin="ocean"] { --primary: oklch(0.55 0.16 230); --ring: oklch(0.55 0.16 230); --accent: oklch(0.7 0.12 210); --neon-blue: oklch(0.7 0.16 230); --neon-green: oklch(0.78 0.12 200); }
+
+:root[data-skin="sunset"].dark {
+  --primary: oklch(0.78 0.18 35); --ring: oklch(0.78 0.18 35);
+  --accent: oklch(0.78 0.18 350); --neon-blue: oklch(0.8 0.18 350); --neon-green: oklch(0.82 0.18 60);
+}
+:root[data-skin="sunset"] { --primary: oklch(0.62 0.18 35); --accent: oklch(0.65 0.18 350); --neon-blue: oklch(0.7 0.18 350); --neon-green: oklch(0.75 0.18 60); --ring: oklch(0.62 0.18 35); }
+
+:root[data-skin="violet"].dark {
+  --primary: oklch(0.74 0.2 300); --ring: oklch(0.74 0.2 300);
+  --accent: oklch(0.78 0.18 270); --neon-blue: oklch(0.8 0.18 270); --neon-green: oklch(0.82 0.2 320);
+}
+:root[data-skin="violet"] { --primary: oklch(0.58 0.2 300); --accent: oklch(0.65 0.18 270); --neon-blue: oklch(0.65 0.18 270); --neon-green: oklch(0.7 0.2 320); --ring: oklch(0.58 0.2 300); }
+
+:root[data-skin="mono"].dark {
+  --primary: oklch(0.92 0.005 200); --ring: oklch(0.92 0.005 200);
+  --accent: oklch(0.7 0.005 200); --neon-blue: oklch(0.6 0.005 200); --neon-green: oklch(0.7 0.005 200);
+  --background: oklch(0.12 0 0); --card: oklch(0.16 0 0);
+}
+:root[data-skin="mono"] { --primary: oklch(0.2 0 0); --accent: oklch(0.5 0 0); --neon-blue: oklch(0.5 0 0); --neon-green: oklch(0.6 0 0); --ring: oklch(0.2 0 0); --background: oklch(0.99 0 0); --card: oklch(1 0 0); }
+
+:root[data-skin="rose"].dark {
+  --primary: oklch(0.78 0.18 15); --ring: oklch(0.78 0.18 15);
+  --accent: oklch(0.8 0.16 350); --neon-blue: oklch(0.78 0.16 350); --neon-green: oklch(0.82 0.18 15);
+}
+:root[data-skin="rose"] { --primary: oklch(0.6 0.18 15); --accent: oklch(0.7 0.16 350); --neon-blue: oklch(0.7 0.16 350); --neon-green: oklch(0.75 0.18 15); --ring: oklch(0.6 0.18 15); }
+
+/* Minimalist mode: removes ambient background washes for a cleaner look */
+:root[data-density="minimal"] body {
+  background-image: none !important;
+}
+:root[data-density="minimal"] .glass {
+  background: color-mix(in oklab, var(--card) 80%, transparent) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent) !important;
+}
+:root[data-density="minimal"] .ring-glow { box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent) !important; }
+
 @layer base {
   * {
     border-color: var(--color-border);
